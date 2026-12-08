@@ -1,0 +1,37 @@
+﻿match_id,round,home_team,away_team,home_score,away_score,start_timestamp,status
+16559926,1,PS Kalamata,Aris Thessaloniki,2.0,3.0,1787418000,Ended
+16559914,1,AEK Athens,POT Iraklis,4.0,0.0,1787418000,Ended
+16559915,1,Olympiacos FC,APS Atromitos Athinon,1.0,0.0,1787423400,Ended
+16559925,1,OFI Crete,NPS Volos,2.0,0.0,1787502600,Ended
+16559903,1,Panathinaikos FC,AE Kifisia,,,1787508000,Postponed
+16559917,1,PAOK,APO Levadiakos,4.0,0.0,1787508000,Ended
+16559930,1,GFS Panetolikos,Asteras Aktor,3.0,1.0,1787509800,Ended
+16921256,1,Panathinaikos FC,AE Kifisia,3.0,1.0,1789064100,Ended
+16559901,2,NPS Volos,POT Iraklis,1.0,1.0,1788021000,Ended
+16559924,2,GFS Panetolikos,PS Kalamata,2.0,0.0,1788028200,Ended
+16559906,2,Aris Thessaloniki,OFI Crete,2.0,1.0,1788107400,Ended
+16559922,2,APS Atromitos Athinon,PAOK,1.0,2.0,1788110100,Ended
+16560084,2,AE Kifisia,AEK Athens,1.0,1.0,1788112800,Ended
+16559910,2,Asteras Aktor,Olympiacos FC,0.0,1.0,1788112800,Ended
+16559916,2,APO Levadiakos,Panathinaikos FC,0.0,2.0,1788193800,Ended
+16559927,3,NPS Volos,Olympiacos FC,1.0,1.0,1788624000,Ended
+16559902,3,AEK Athens,Aris Thessaloniki,5.0,0.0,1788631200,Ended
+16559904,3,APS Atromitos Athinon,PS Kalamata,1.0,1.0,1788710400,Ended
+16559911,3,OFI Crete,AE Kifisia,2.0,0.0,1788712200,Ended
+16559908,3,APO Levadiakos,GFS Panetolikos,0.0,2.0,1788714000,Ended
+16559907,3,Panathinaikos FC,PAOK,3.0,1.0,1788719400,Ended
+16560027,3,Asteras Aktor,POT Iraklis,0.0,2.0,1788793200,Ended
+16559912,4,Olympiacos FC,OFI Crete,0.0,1.0,1789228800,Ended
+16559928,4,POT Iraklis,APS Atromitos Athinon,1.0,1.0,1789236000,Ended
+16559918,4,PS Kalamata,NPS Volos,3.0,1.0,1789311600,Ended
+16559909,4,Asteras Aktor,AEK Athens,1.0,1.0,1789315200,Ended
+16559923,4,AE Kifisia,APO Levadiakos,0.0,0.0,1789322400,Ended
+16559920,4,PAOK,Aris Thessaloniki,2.0,0.0,1789322400,Ended
+16559919,4,Panathinaikos FC,GFS Panetolikos,3.0,0.0,1789324200,Ended
+16559905,5,APS Atromitos Athinon,AE Kifisia,1.0,2.0,1789833600,Ended
+16559921,5,Aris Thessaloniki,POT Iraklis,0.0,0.0,1789835400,Ended
+16559934,5,APO Levadiakos,Olympiacos FC,0.0,1.0,1789912800,Ended
+16559931,5,NPS Volos,AEK Athens,1.0,2.0,1789916400,Ended
+16559933,5,OFI Crete,Asteras Aktor,2.0,2.0,1789920000,Ended
+16559932,5,PS Kalamata,Panathinaikos FC,0.0,1.0,1789921800,Ended
+16559935,5,GFS Panetolikos,PAOK,1.0,3.0,1789927200,Ended
