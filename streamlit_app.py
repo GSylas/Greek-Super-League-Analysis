@@ -10,6 +10,7 @@ Greek Super League - Player Stats Dashboard
 """
 
 import ast
+import itertools
 import json
 from pathlib import Path
 
@@ -18,6 +19,17 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+
+_element_key_counter = itertools.count()
+
+
+def _next_key(prefix: str) -> str:
+    """Μοναδικό key για κάθε st.plotly_chart/st.dataframe - νεότερα Streamlit απαιτούν
+    μοναδικό element id, και πολλά reusable render functions καλούνται επανειλημμένα
+    (π.χ. total vs per90 tab) με πανομοιότυπους τίτλους, οπότε το auto-generated id
+    μπορεί να συγκρούεται (StreamlitDuplicateElementId)."""
+    return f"{prefix}_{next(_element_key_counter)}"
+
 
 DATA_DIR = Path(__file__).parent / "output"
 PENALTY_XG = 0.79  # τυπική μέση xG τιμή ενός penalty, χρησιμοποιείται για τον υπολογισμό του npxG
@@ -243,7 +255,7 @@ def render_points_progression_chart(season: str) -> None:
     )
     fig.update_xaxes(dtick=1)
     fig.update_layout(height=550, legend=dict(font=dict(size=10)))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key=_next_key("chart"))
 
 
 def render_top10_section(
@@ -277,7 +289,7 @@ def render_top10_section(
         )
         fig.update_traces(marker_cornerradius=8, textangle=0, textposition="outside")
         fig.update_layout(showlegend=False, height=420)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key=_next_key("chart"))
 
     with col_table:
         st.markdown(f"**{table_title}**")
@@ -292,6 +304,7 @@ def render_top10_section(
             use_container_width=True,
             column_config=column_config,
             height=420,
+            key=_next_key("table"),
         )
 
 
@@ -313,11 +326,11 @@ def render_goals_assists_leaderboard(df: pd.DataFrame, column_labels: dict[str, 
 
     with col_goals:
         st.markdown("**Goals per Player**")
-        st.dataframe(goals_df, hide_index=True, use_container_width=True, height=420)
+        st.dataframe(goals_df, hide_index=True, use_container_width=True, height=420, key=_next_key("table"))
 
     with col_assists:
         st.markdown("**Assists per Player**")
-        st.dataframe(assists_df, hide_index=True, use_container_width=True, height=420)
+        st.dataframe(assists_df, hide_index=True, use_container_width=True, height=420, key=_next_key("table"))
 
 
 def render_xg_overperformance_scatter(df: pd.DataFrame, kind: str, min_minutes: int) -> None:
@@ -352,7 +365,7 @@ def render_xg_overperformance_scatter(df: pd.DataFrame, kind: str, min_minutes: 
         textfont=dict(size=10),
     )
     fig.update_layout(showlegend=False, height=500)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key=_next_key("chart"))
 
 
 def render_team_metric_section(
@@ -389,7 +402,7 @@ def render_team_metric_section(
         )
         fig.update_traces(marker_cornerradius=8, textangle=0, textposition="outside")
         fig.update_layout(showlegend=False, height=480)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key=_next_key("chart"))
 
     with col_table:
         st.markdown(f"**{table_title}**")
@@ -404,6 +417,7 @@ def render_team_metric_section(
             use_container_width=True,
             column_config=column_config,
             height=480,
+            key=_next_key("table"),
         )
 
 
@@ -464,7 +478,7 @@ def render_team_scatter(
         textfont=dict(size=10),
     )
     fig.update_layout(showlegend=False, height=550)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key=_next_key("chart"))
 
 
 def render_standings_table(season: str) -> None:
@@ -475,6 +489,7 @@ def render_standings_table(season: str) -> None:
         hide_index=True,
         use_container_width=True,
         height=(len(standings) + 1) * 35 + 3,
+        key=_next_key("table"),
     )
 
 
@@ -785,7 +800,7 @@ def render_team_stats_diverging_chart(
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0.5, xanchor="center"),
         margin=dict(l=10, r=10, t=60),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key=_next_key("chart"))
 
 
 DETAILED_STAT_CATEGORIES = ["Shots", "Attack", "Passes", "Duels", "Defending", "Goalkeeping"]
@@ -823,7 +838,7 @@ def render_momentum_chart(momentum_df: pd.DataFrame, home_team: str, away_team: 
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0.5, xanchor="center"),
         margin=dict(t=40, b=40),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key=_next_key("chart"))
 
 
 def render_xg_race_chart(shots_df: pd.DataFrame, home_team: str, away_team: str) -> None:
@@ -869,7 +884,7 @@ def render_xg_race_chart(shots_df: pd.DataFrame, home_team: str, away_team: str)
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0.5, xanchor="center"),
         margin=dict(t=60),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key=_next_key("chart"))
 
 
 # Πραγματικές διαστάσεις γηπέδου σε μέτρα (FIFA standard) - μετατρέπουμε τις normalized
@@ -946,7 +961,7 @@ def render_team_shot_map(
         legend=dict(orientation="h", yanchor="top", y=-0.02, font=dict(size=10)),
         margin=dict(l=10, r=10, t=40, b=10),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key=_next_key("chart"))
 
 
 def render_team_shot_maps(shots_df: pd.DataFrame, home_team: str, away_team: str) -> None:
@@ -1042,7 +1057,7 @@ def render_team_average_position_pitch(positions_df: pd.DataFrame, team_name: st
         showlegend=False,
         margin=dict(l=10, r=10, t=40, b=10),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key=_next_key("chart"))
 
 
 def render_average_position_pitches(season: str, match_id: int, home_team: str, away_team: str) -> None:
@@ -1102,7 +1117,7 @@ def render_heatmap_pitch(points_df: pd.DataFrame, title: str, colorscale: str = 
         showlegend=False,
         margin=dict(l=10, r=10, t=40, b=10),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key=_next_key("chart"))
 
 
 def render_player_heatmap(season: str, match_id: int, home_team: str, away_team: str) -> None:
@@ -1218,7 +1233,7 @@ def render_match_player_performance_tables(season: str, match_id: int) -> None:
                 top5 = df.nlargest(5, table_spec["sort_col"])[["name", "teamName", *table_spec["cols"]]]
                 display = top5.rename(columns={"name": "Name", "teamName": "Team", **table_spec["labels"]})
                 st.markdown(f"**{table_spec['title']}**")
-                st.dataframe(display, hide_index=True, use_container_width=True, height=210)
+                st.dataframe(display, hide_index=True, use_container_width=True, height=210, key=_next_key("table"))
 
 
 def render_match_tab(season: str) -> None:
@@ -1367,6 +1382,7 @@ def render_player_summary_table(stats_df: pd.DataFrame, player_name: str, title:
     st.dataframe(
         summary_df, hide_index=True, use_container_width=True,
         height=(len(PLAYER_SUMMARY_STATS) + 1) * 35 + 3,
+        key=_next_key("table"),
     )
 
 
